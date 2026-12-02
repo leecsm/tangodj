@@ -75,7 +75,7 @@ h1 em{font-style:normal;font-weight:500;color:var(--ink)}
 .chip.on{background:none;color:var(--ink);border-bottom-color:var(--ink)}
 .hint{margin-left:auto;font-size:14px;color:var(--muted);letter-spacing:.02em}
 
-main{max-width:1320px;margin:0 auto;padding:0 40px 110px}
+main{max-width:1320px;margin:0 auto;padding:102px 40px 110px}
 .thumb{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:0;background:#F5F4F1;display:block}
 .thumb.sq{width:48px;height:48px;aspect-ratio:1;border-radius:0;flex:0 0 48px}
 .thumb.poster{aspect-ratio:3/4}
@@ -88,7 +88,7 @@ main{max-width:1320px;margin:0 auto;padding:0 40px 110px}
 .search-meta{display:none;font-size:13px;color:var(--muted);margin-bottom:34px}
 body.searching .search-meta{display:block}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:94px 52px}
-.card{background:none;border-radius:0;padding:0;cursor:pointer;position:relative;box-shadow:none;isolation:isolate;height:108px;
+.card{background:none;border-radius:0;padding:0;cursor:pointer;position:relative;box-shadow:none;isolation:isolate;height:104px;display:flex;flex-direction:column;justify-content:center;
   transition:none}
 .card:hover{transform:none;box-shadow:none}
 .card-top{display:flex;gap:10px;align-items:flex-start}
@@ -119,11 +119,11 @@ body.searching .search-meta{display:block}
 
 .board{display:grid;grid-template-columns:repeat(3,1fr);gap:64px}
 .col{background:none;border-radius:0;box-shadow:none;padding:0}
-.col-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;
+.col-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:84px;
   padding-bottom:0;}
 .col-head .t{font-family:var(--sans);font-size:17px;letter-spacing:.04em;font-weight:600}
 .col-head .n{font-size:13.5px;color:var(--muted);background:none;padding:0;border-radius:0}
-.opp{position:relative;isolation:isolate;background:none;border-radius:0;padding:0;margin-bottom:94px;display:flex;gap:14px;height:112px}
+.opp{position:relative;isolation:isolate;background:none;border-radius:0;padding:0;margin-bottom:94px;display:flex;align-items:center;gap:14px;height:104px}
 .opp .thumb.sq{width:48px;height:48px;flex:0 0 48px;aspect-ratio:1}
 .opp-body{position:relative;isolation:isolate;min-width:0;display:flex;flex-direction:column;gap:3px}
 .card::before,.opp::before{content:"";position:absolute;inset:-12px -14px;border-radius:4px;background:transparent;
@@ -155,7 +155,7 @@ body.searching .search-meta{display:block}
   border-bottom:1px solid var(--line)}
 .lk:hover{background:none;border-color:var(--ink);color:var(--ink)}
 .states{display:flex;gap:8px;flex-wrap:wrap}
-.timeline{max-width:1320px;margin:0 auto;padding:0 40px 102px}
+.timeline{max-width:1320px;margin:0 auto;padding:14px 40px 0;position:sticky;top:var(--head,74px);z-index:45;background:#fff}
 .tl-bar{display:flex;align-items:baseline;gap:30px;flex-wrap:wrap;margin-bottom:4px}
 .tl-lab{font-size:11.5px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;font-weight:400}
 .years{display:flex;gap:24px}
@@ -226,6 +226,8 @@ footer{margin-top:120px;background:none}
   .nav{flex-wrap:wrap;gap:16px;padding:14px 20px}
   .search{order:3;flex:1 1 100%;margin-left:0}
   #monthHint{display:none}
+  .timeline{position:static;padding-bottom:0}
+  main{padding-top:60px}
   .hero{padding:56px 20px 32px;gap:32px}
   .hero-right{width:100%;gap:40px}
   .filters,main,.profile-head,.prof-sum,.prof-foot,.timeline{padding-left:20px;padding-right:20px}
@@ -837,6 +839,8 @@ function init(){
   }
   $("#qGo").addEventListener("click", applySearch);
   $("#q").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); applySearch(); } });
+  const syncHead = () => document.documentElement.style.setProperty("--head", document.querySelector("header").offsetHeight + "px");
+  syncHead(); window.addEventListener("resize", syncHead);
   window.addEventListener("hashchange", route);
   const toTop = $("#toTop");
   const onScroll = () => toTop.classList.toggle("show", window.scrollY > 600);
