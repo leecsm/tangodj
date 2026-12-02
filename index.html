@@ -567,7 +567,7 @@ function renderProfile(id){
     ? '<a class="lk" href="' + c.href + '" target="_blank" rel="noopener">' + escapeHtml(c.label) + '</a>' : ""; }).join("");
   const savedChips = saved.length ? saved.map((v,i) => { const c = contactHref(v);
     return '<span class="lk">' + escapeHtml(c.label) + '<button class="del" data-i="' + i + '">✕</button></span>'; }).join("")
-    : '<span class="cap">还没有补充，粘贴 IG 账号、邮箱或网址即可。</span>';
+: '';
 
   const photo = imgTag(dj.image, "poster", dj.name)
     + '<div class="cap">' + (dj.image ? '最近一场活动' : '没找到 TA 参与活动的公开海报。') + '</div>';
