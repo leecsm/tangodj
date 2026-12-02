@@ -88,7 +88,7 @@ main{max-width:1320px;margin:0 auto;padding:0 40px 110px}
 .search-meta{display:none;font-size:13px;color:var(--muted);margin-bottom:34px}
 body.searching .search-meta{display:block}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:94px 52px}
-.card{background:none;border-radius:0;padding:0;cursor:pointer;position:relative;box-shadow:none;
+.card{background:none;border-radius:0;padding:0;cursor:pointer;position:relative;box-shadow:none;isolation:isolate;
   transition:none}
 .card:hover{transform:none;box-shadow:none}
 .card-top{display:flex;gap:10px;align-items:flex-start}
@@ -123,9 +123,13 @@ body.searching .search-meta{display:block}
   padding-bottom:0;}
 .col-head .t{font-family:var(--sans);font-size:17px;letter-spacing:.04em;font-weight:600}
 .col-head .n{font-size:13.5px;color:var(--muted);background:none;padding:0;border-radius:0}
-.opp{position:relative;background:none;border-radius:0;padding:26px 0 0;margin-bottom:70px;display:flex;gap:14px}
+.opp{position:relative;isolation:isolate;background:none;border-radius:0;padding:26px 0 0;margin-bottom:70px;display:flex;gap:14px}
 .opp .thumb.sq{width:48px;height:48px;flex:0 0 48px;aspect-ratio:1}
-.opp-body{min-width:0;display:flex;flex-direction:column;gap:3px}
+.opp-body{position:relative;isolation:isolate;min-width:0;display:flex;flex-direction:column;gap:3px}
+.card::before,.opp-body::before{content:"";position:absolute;inset:-12px -14px;border-radius:4px;background:transparent;
+  transition:background .2s ease;pointer-events:none;z-index:-1}
+.card:hover::before,.opp-body:hover::before{background:#ECF1F4}
+.opp:hover .opp-body::before{background:#ECF1F4}
 .opp-name{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
 .opp .who{font-size:17.5px;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .opp .who:hover{text-decoration:underline;text-underline-offset:3px}
@@ -208,13 +212,6 @@ body.searching .search-meta{display:block}
 
 body.searching .timeline,body.searching .hero{display:none!important}
 body.searching main{padding-top:54px}
-.hover-card{position:absolute;left:0;right:0;top:calc(100% + 14px);height:62px;background:#F4F3F0;
-  display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 16px;
-  opacity:0;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease;pointer-events:none;z-index:2}
-.hover-card .hc-a{font-size:13.5px;color:var(--ink2);letter-spacing:.02em}
-.hover-card .hc-b{font-size:12.5px;color:var(--muted);text-align:right}
-.card:hover .hover-card,.opp:hover .hover-card{opacity:1;transform:none}
-@media (hover:none){.hover-card{display:none}}
 .to-top{position:fixed;right:26px;bottom:26px;width:42px;height:42px;border-radius:50%;border:none;
   background:#F4F3F0;color:var(--ink);font-size:17px;line-height:1;cursor:pointer;display:flex;
   align-items:center;justify-content:center;opacity:0;transform:translateY(6px);pointer-events:none;
@@ -411,7 +408,6 @@ function renderBoard(){
             : '<span class="what">' + escapeHtml(s.event) + '</span>')
         + '<span class="meta">' + escapeHtml([s.city_cn_name||s.city, fmt(s.date_start)].filter(Boolean).join(" · ")) + '</span>'
         + '</div>'
-        + '<div class="hover-card"><span class="hc-a">打开档案</span><span class="hc-b">公开 ' + signalsOf(s.dj_id).length + ' 场 · ' + escapeHtml(residenceOf(s.dj_id) || "常驻地未知") + '</span></div>'
         + '</div>';
     }).join("");
     return '<div class="col"><div class="col-head"><span class="t">' + label + '</span><span class="n">' + list.length + ' 条</span></div>'
@@ -473,7 +469,6 @@ function renderGrid(){
       + '<div class="card-top"><div class="name-col"><div class="name-row"><a class="name" href="' + profileHref(dj.id, "lineup") + '">' + escapeHtml(dj.name) + '</a>'
       + (residenceOf(dj.id) ? '<span class="res" title="常驻地">' + escapeHtml(residenceOf(dj.id)) + '</span>' : '')
       + '</div></div></div>'
-      + '<div class="hover-card"><span class="hc-a">打开档案</span><span class="hc-b">公开 ' + signalsOf(dj.id).length + ' 场 · ' + escapeHtml(residenceOf(dj.id) || "常驻地未知") + '</span></div>'
       + '<div class="next">' + next + '</div>'
       + '<div class="next-ev">' + ((shown.source_url || dj.next_url) ? '<a href="' + (shown.source_url || dj.next_url) + '" target="_blank" rel="noopener">' + escapeHtml(shown.event || dj.next_event) + '</a>' : escapeHtml(shown.event || dj.next_event)) + '</div>'
       + '</article>';
