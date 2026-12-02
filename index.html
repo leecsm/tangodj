@@ -76,6 +76,8 @@ h1 em{font-style:normal;color:var(--accent)}
 main{max-width:1240px;margin:0 auto;padding:0 32px 100px}
 .thumb{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--sunken);display:block}
 .thumb.sq{width:56px;height:56px;aspect-ratio:1;border-radius:10px;flex:0 0 56px}
+.thumb.poster{aspect-ratio:3/4;border-radius:14px}
+.thumb.poster img{object-fit:contain;background:#F7F0E6}
 .thumb.ph{position:relative;display:flex;align-items:center;justify-content:center;background:#F1E7DA;
   color:#B08A3E;font-family:var(--serif);font-size:26px;overflow:hidden}
 .thumb.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -548,7 +550,7 @@ function renderProfile(id){
     return '<span class="lk">' + escapeHtml(c.label) + '<button class="del" data-i="' + i + '">✕</button></span>'; }).join("")
     : '<span class="cap">还没有补充，粘贴 IG 账号、邮箱或网址即可。</span>';
 
-  const photo = imgTag(dj.image, "", dj.name)
+  const photo = imgTag(dj.image, "poster", dj.name)
     + '<div class="cap">' + (dj.image ? '最近一场活动' : '没找到 TA 参与活动的公开海报。') + '</div>';
 
   const timeline = sigs.length ? '<ul class="tl">' + sigs.map(s =>
