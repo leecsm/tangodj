@@ -821,6 +821,7 @@ function route(){
     if (fromBoard) state.lastList = "board";
     else if (qs) { state.lastList = "lineup"; applyFilters(parseQS(qs)); }
     renderProfile(decodeURIComponent(path.slice(5))); setView("profile");
+    window.scrollTo(0, 0);
   }
   else if (path === "#/lineup") { setView("lineup"); if (qs) applyFilters(parseQS(qs)); else renderGrid(); }
   else { setView("board"); }
