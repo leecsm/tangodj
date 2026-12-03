@@ -75,7 +75,7 @@ h1 em{font-style:normal;font-weight:500;color:var(--ink)}
 .chip.on{background:none;color:var(--ink);border-bottom-color:var(--ink)}
 .hint{margin-left:auto;font-size:14px;color:var(--muted);letter-spacing:.02em}
 
-main{max-width:1320px;margin:0 auto;padding:102px 40px 110px}
+main{max-width:1320px;margin:0 auto;padding:42px 40px 100px}
 .thumb{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:0;background:#F5F4F1;display:block}
 .thumb.sq{width:48px;height:48px;aspect-ratio:1;border-radius:0;flex:0 0 48px}
 .thumb.poster{aspect-ratio:3/4}
@@ -87,7 +87,7 @@ main{max-width:1320px;margin:0 auto;padding:102px 40px 110px}
 
 .search-meta{display:none;font-size:13px;color:var(--muted);margin-bottom:34px}
 body.searching .search-meta{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:94px 52px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:68px 52px}
 .card{background:none;border-radius:0;padding:0;cursor:pointer;position:relative;box-shadow:none;isolation:isolate;height:104px;display:flex;flex-direction:column;justify-content:center;
   transition:none}
 .card:hover{transform:none;box-shadow:none}
@@ -119,11 +119,11 @@ body.searching .search-meta{display:block}
 
 .board{display:grid;grid-template-columns:repeat(3,1fr);gap:64px}
 .col{background:none;border-radius:0;box-shadow:none;padding:0}
-.col-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:84px;
-  padding-bottom:0;}
+.col-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;
+  padding:6px 0 22px;position:sticky;top:calc(var(--head,74px) + var(--tlh,110px) + 12px);z-index:30;background:#fff}
 .col-head .t{font-family:var(--sans);font-size:17px;letter-spacing:.04em;font-weight:600}
 .col-head .n{font-size:13.5px;color:var(--muted);background:none;padding:0;border-radius:0}
-.opp{position:relative;isolation:isolate;background:none;border-radius:0;padding:0;margin-bottom:94px;display:flex;align-items:center;gap:14px;height:104px}
+.opp{position:relative;isolation:isolate;background:none;border-radius:0;padding:0;margin-bottom:68px;display:flex;align-items:center;gap:14px;height:104px}
 .opp .thumb.sq{width:48px;height:48px;flex:0 0 48px;aspect-ratio:1}
 .opp-body{position:relative;isolation:isolate;min-width:0;display:flex;flex-direction:column;gap:3px}
 .card::before,.opp::before{content:"";position:absolute;inset:-12px -14px;border-radius:4px;background:transparent;
@@ -155,19 +155,19 @@ body.searching .search-meta{display:block}
   border-bottom:1px solid var(--line)}
 .lk:hover{background:none;border-color:var(--ink);color:var(--ink)}
 .states{display:flex;gap:8px;flex-wrap:wrap}
-.timeline{max-width:1320px;margin:0 auto;padding:18px 40px 20px;position:sticky;top:var(--head,74px);z-index:45;background:#F8F8F4}
-.tl-bar{display:flex;align-items:baseline;gap:30px;flex-wrap:wrap;margin-bottom:4px}
+.timeline{max-width:1320px;margin:0 auto;padding:12px 40px 13px;position:sticky;top:var(--head,74px);z-index:45;background:#F8F8F4}
+.tl-bar{display:flex;align-items:baseline;gap:30px;flex-wrap:wrap;margin-bottom:0}
 .tl-lab{font-size:12.5px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;font-weight:400}
 .years{display:flex;gap:24px}
-.yr{padding:5px 0;border:none;border-bottom:1px solid transparent;border-radius:0;background:none;color:var(--muted);
+.yr{padding:4px 0;border:none;border-bottom:1px solid transparent;border-radius:0;background:none;color:var(--muted);
   font-size:16.5px;cursor:pointer;font-family:var(--sans)}
 .yr.on{background:none;color:var(--ink);border-bottom-color:var(--ink)}
 .yr:hover{color:var(--ink)}
-.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;padding-top:6px}
-.mth{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:0;border:none;
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;padding-top:2px}
+.mth{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:0;border:none;
   border-radius:0;background:none;color:var(--muted);cursor:pointer;font-family:var(--sans);
   font-size:17px;transition:none}
-.mth > span{display:inline-flex;align-items:center;justify-content:center;height:46px;min-width:0}
+.mth > span{display:inline-flex;align-items:center;justify-content:center;height:40px;min-width:0}
 .mth b{font-size:13.5px;color:var(--faint);font-weight:400;font-variant-numeric:tabular-nums}
 .mth.has{color:var(--ink);font-weight:600}
 .mth.has b{color:var(--ink);font-weight:600}
@@ -175,7 +175,7 @@ body.searching .search-meta{display:block}
 .mth:hover:not(:disabled){background:none;color:var(--ink)}
 .mth.on{background:none;color:var(--ink)}
 .mth.on b{color:var(--ink)}
-.mth.on > span{background:#E4711E;color:#fff;width:46px;min-width:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:15px;letter-spacing:0}
+.mth.on > span{background:#E4711E;color:#fff;width:40px;min-width:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:15px;letter-spacing:0}
 .mth:disabled{opacity:.4;cursor:default}
 .add-row{display:flex;gap:12px;margin-top:14px}
 .add-row input{flex:1;min-width:0;padding:8px 2px;border-radius:0;border:none;border-bottom:1px solid var(--line);
@@ -228,13 +228,13 @@ footer{margin-top:120px;background:none}
 @media(max-width:900px){
   .nav{flex-wrap:wrap;gap:16px;padding:14px 20px}
   .search{order:3;flex:1 1 100%;margin-left:0}
-  #monthHint{display:none}
-  .timeline{position:static;padding:16px 20px}
-  main{padding-top:60px}
+  .timeline{position:static;padding:12px 20px}
+  .col-head{position:static;padding:0;margin-bottom:34px}
+  main{padding-top:36px}
   .hero{padding:56px 20px 32px;gap:32px}
   .hero-right{width:100%;gap:40px}
   .filters,main,.profile-head,.prof-sum,.prof-foot,.timeline{padding-left:20px;padding-right:20px}
-  .months{grid-template-columns:repeat(6,1fr);row-gap:18px}
+  .months{grid-template-columns:repeat(6,1fr);row-gap:12px}
   .select{width:100%;max-width:100%;min-width:0}
   .sel-wrap{flex:1 1 100%}
   .board{grid-template-columns:1fr;gap:48px}
@@ -289,7 +289,6 @@ footer{margin-top:120px;background:none}
   <div class="tl-bar">
     <span class="tl-lab">行程时间轴</span>
     <span class="years" id="yearTabs"></span>
-    <span class="hint" id="monthHint" style="margin-left:auto"></span>
   </div>
   <div class="months" id="months"></div>
 </div>
@@ -515,13 +514,7 @@ function renderTimeline(){
       + '<span>' + m + ' 月</span><b>' + (n ? n + ' 位' : '—') + '</b></button>');
   }
   $("#months").innerHTML = months.join("");
-  const span = years[0] === years[years.length-1] ? years[0] : years[0] + "–" + years[years.length-1];
-  const range = "活动日期 " + span;
-  $("#monthHint").textContent = state.month
-    ? (stats[state.month] ? stats[state.month].size : 0) + " 位 · 再点取消"
-    : (state.view === "board" ? range
-      : (state.asiaOnly ? "全亚洲 · " + range
-      : (state.country ? state.country + " · " + range : range)));
+  requestAnimationFrame(syncTimelineHeight);
   $$(".yr", $("#yearTabs")).forEach(b => b.addEventListener("click", () => {
     clearSearch();
     state.year = Number(b.dataset.y); state.month = "";
@@ -537,6 +530,12 @@ function renderTimeline(){
     state.month = (state.month === b.dataset.m) ? "" : b.dataset.m;
     renderTimeline(); renderGrid(); renderBoard();
   }));
+}
+
+function syncTimelineHeight(){
+  const el = $("#timeline");
+  if (!el || !el.offsetHeight) return;
+  document.documentElement.style.setProperty("--tlh", el.offsetHeight + "px");
 }
 
 /* ===== DJ PROFILE ===== */
@@ -841,7 +840,7 @@ function init(){
   }
   $("#qGo").addEventListener("click", applySearch);
   $("#q").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); applySearch(); } });
-  const syncHead = () => document.documentElement.style.setProperty("--head", document.querySelector("header").offsetHeight + "px");
+  const syncHead = () => { document.documentElement.style.setProperty("--head", document.querySelector("header").offsetHeight + "px"); syncTimelineHeight(); };
   syncHead(); window.addEventListener("resize", syncHead);
   window.addEventListener("hashchange", route);
   const toTop = $("#toTop");
