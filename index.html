@@ -155,8 +155,7 @@ body.searching .search-meta{display:block}
   border-bottom:1px solid var(--line)}
 .lk:hover{background:none;border-color:var(--ink);color:var(--ink)}
 .states{display:flex;gap:8px;flex-wrap:wrap}
-.timeline{max-width:1320px;margin:0 auto;padding:14px 40px 0;position:sticky;top:var(--head,74px);z-index:45;background:#fff}
-.tl-gap{height:48px;background:#F6F6F3}
+.timeline{max-width:1320px;margin:0 auto;padding:18px 40px 20px;position:sticky;top:var(--head,74px);z-index:45;background:#F8F8F4}
 .tl-bar{display:flex;align-items:baseline;gap:30px;flex-wrap:wrap;margin-bottom:4px}
 .tl-lab{font-size:12.5px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;font-weight:400}
 .years{display:flex;gap:24px}
@@ -214,7 +213,6 @@ body.searching .search-meta{display:block}
 .prof-foot{max-width:1320px;margin:44px auto 0;padding:0 40px}
 
 body.searching .timeline,body.searching .hero{display:none!important}
-body.searching .tl-gap{display:none!important}
 body.searching main{padding-top:54px}
 .to-top{position:fixed;right:26px;bottom:104px;width:42px;height:42px;border-radius:50%;border:none;
   background:#F4F3F0;color:var(--ink);font-size:17px;line-height:1;cursor:pointer;display:flex;
@@ -231,7 +229,7 @@ footer{margin-top:120px;background:none}
   .nav{flex-wrap:wrap;gap:16px;padding:14px 20px}
   .search{order:3;flex:1 1 100%;margin-left:0}
   #monthHint{display:none}
-  .timeline{position:static;padding-bottom:0}
+  .timeline{position:static;padding:16px 20px}
   main{padding-top:60px}
   .hero{padding:56px 20px 32px;gap:32px}
   .hero-right{width:100%;gap:40px}
@@ -295,7 +293,6 @@ footer{margin-top:120px;background:none}
   </div>
   <div class="months" id="months"></div>
 </div>
-<div class="tl-gap" id="tlGap"></div>
 
 <main>
   <div id="view-board"><div class="board" id="board"></div></div>
@@ -763,7 +760,6 @@ function setView(v){
   $(".hero").style.display = v === "profile" ? "none" : "";
   $("#filters").style.display = (v === "lineup") ? "" : "none";
   $("#timeline").style.display = (v === "board" || v === "lineup") ? "" : "none";
-  $("#tlGap").style.display = (v === "board" || v === "lineup") ? "" : "none";
   $$(".tab").forEach(t => t.classList.toggle("on", t.dataset.view === (v === "profile" ? state.lastList : v)));
   state.view = v;
   if (v !== "profile" && $("#yearTabs")) renderTimeline();
