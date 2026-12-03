@@ -269,8 +269,6 @@ footer{margin-top:120px;background:none}
     <h1>TA 在亚洲的哪一站，<br>可以<em>顺路来上海</em>。</h1>
   </div>
   <div class="hero-right">
-    <div class="stat"><span class="num" id="s2">—</span><span class="lab">在途信号</span></div>
-    <div class="stat"><span class="num" id="s3">—</span><span class="lab">上海触达</span></div>
     <div class="stat"><span class="num" id="s1">—</span><span class="lab">收录 DJ</span></div>
   </div>
 </section>
@@ -783,8 +781,6 @@ function route(){
 
 function init(){
   $("#s1").textContent = DB.djs.length;
-  $("#s2").textContent = DB.signals.length;
-  $("#s3").textContent = DB.signals.filter(s => s.city_cn_name === "上海").length;
   $("#upd").textContent = "更新于 " + (DB.updated_at ? DB.updated_at.slice(0,10) : "—") + " · Asia/Shanghai";
 
   const stats0 = monthStats();
