@@ -210,6 +210,7 @@ body.searching .search-meta{display:block}
 .field{display:flex;flex-direction:column;gap:7px}
 .field .k{font-size:11.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
 .field .v{font-size:17.5px;color:var(--ink);line-height:1.5}
+.field .v.pending,.res.pending{color:var(--faint)}
 .note{background:none;border-radius:0;padding:0;font-size:15px;color:var(--ink2);line-height:1.8}
 .sec-t{font-size:10.5px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;
   margin:64px 0 0;font-weight:400}
@@ -593,12 +594,14 @@ function renderProfile(id){
     dj.been_to_china === "是" ? '<span class="tag acc">来过中国</span>' : '',
   ].filter(Boolean).join("");
 
+  const res = residenceOf(dj.id);
   const facts = [
-    ["常驻地", residenceOf(dj.id) || "—"],
-    ["近期活动", [dj.next_city_cn, dj.next_country_cn].filter(Boolean).join(" · ") || "—"],
-    ["核实", dj.last_verified || "—"],
-    ["公开行程", (dj.sig_count||sigs.length) + " 场"],
-  ].filter(([k,v]) => v && v !== "—").map(([k,v]) => '<div class="field"><span class="k">' + k + '</span><span class="v">' + escapeHtml(String(v)) + '</span></div>').join("");
+    { k: "常驻地", v: res || "待核实", cls: res ? "" : " pending" },
+    { k: "近期活动", v: [dj.next_city_cn, dj.next_country_cn].filter(Boolean).join(" · ") || "—" },
+    { k: "来源更新", v: dj.last_verified || "—", hint: "原始活动页最近一次更新的日期，不代表本站人工核实" },
+    { k: "公开行程", v: (dj.sig_count||sigs.length) + " 场" },
+  ].map(x => '<div class="field"><span class="k">' + x.k + '</span><span class="v' + (x.cls || '') + '"'
+    + (x.hint ? ' title="' + escapeHtml(x.hint) + '"' : '') + '>' + escapeHtml(String(x.v)) + '</span></div>').join("");
 
   const saved = (mine[id] || []);
   const savedLinks = saved.map(v => { const c = contactHref(v); return c
@@ -627,7 +630,8 @@ function renderProfile(id){
   wrap.innerHTML = '<div class="profile-head"><a class="back" href="' + backTo + '"><span>' + backLabel + '</span></a>'
     + '<div class="eyebrow" style="margin-bottom:14px"><span class="rule"></span><span class="t">DJ Profile · 邀约档案</span></div>'
     + '<div class="prof-title"><h1>' + escapeHtml(dj.name) + '</h1>'
-    + (residenceOf(dj.id) ? '<span class="res" title="常驻地">常驻 ' + escapeHtml(residenceOf(dj.id)) + '</span>' : '') + '</div>'
+    + (res ? '<span class="res" title="常驻地">常驻 ' + escapeHtml(res) + '</span>'
+      : '<span class="res pending" title="常驻地">常驻 待核实</span>') + '</div>'
     + '<div class="prof-tags">' + tags + '</div></div>'
     + '<div class="prof-sum"><div class="poster-col">' + photo
     + '<div class="side-card"><div class="t">怎么联系 TA</div><div class="linkrow">'
